@@ -17,9 +17,14 @@ on:
         type: string
 
       python-version:
-        description: "Python version installed by uv"
+        description: "Python version to configure when installing uv"
         required: false
         type: string
+
+      uv-locked:
+        description: "Whether to require an up-to-date uv.lock"
+        default: true
+        type: boolean
 
       coverage:
         description: |
@@ -67,10 +72,14 @@ jobs:
           fetch-depth: 0
 
       - name: Install just
-        # kics-scan ignore-line
-        uses: daniel-mizsak/workflows/.github/actions/setup-just@main # zizmor: ignore[unpinned-uses]
+        uses: $/.github/actions/setup-just
         with:
           python-version: ${{ inputs.python-version }}
+
+      - name: Validate lockfile
+        if: ${{ inputs.uv-locked }}
+        run: >
+          uv lock --check
 
       - name: Run quality checks with just
         run: |

@@ -50,12 +50,6 @@
       matchManagers: ["github-actions"],
       schedule: ["* 0-5 * * *"], // Daily before 6am.
     },
-    // Ignore self-referencing local action updates.
-    {
-      matchManagers: ["github-actions"],
-      matchPackageNames: ["daniel-mizsak/workflows"],
-      enabled: false,
-    },
     // Group pip_requirements dependencies in a single PR.
     {
       groupName: "Dependencies for pip_requirements",
