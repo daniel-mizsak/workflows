@@ -27,18 +27,22 @@ repos:
     rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
     hooks:
       - id: actionlint
-        # TODO: Remove once actionlint supports $/ references (https://github.com/rhysd/actionlint/issues/711).
         args:
+          # TODO: Remove once actionlint supports $/ references (https://github.com/rhysd/actionlint/issues/711).
           - -ignore
           - '^reusable workflow call "\$/\.github/workflows/(prek|lint-ci-light)\.yml" at "uses" is not following the format'
           - -ignore
           - '^specifying action "\$/\.github/actions/setup-just" in invalid format because ref is missing'
+          # TODO: Remove once actionlint supports concurrency.queue (https://github.com/rhysd/actionlint/issues/657).
+          - -ignore
+          - '^unexpected key "queue" for "concurrency" section\.'
 
   # zizmor
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
       - id: zizmor
+        args: [--persona=auditor]
 
   # yamllint
   - repo: https://github.com/adrienverge/yamllint.git

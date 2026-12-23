@@ -19,8 +19,7 @@ jobs:
       # Recommended to be used with GitHub releases
       package-version: ${{ github.event.release.tag_name }} # "release.tag_name" is only available for "release" events.
 
-      # Python version to configure when installing uv
-      # If uv is already installed, the workflow ignores this input and issues a warning
+      # Python version for uv to use
       python-version: "3.12"
 
       # Require an up-to-date uv.lock before running just install
