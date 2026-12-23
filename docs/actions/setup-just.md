@@ -8,6 +8,6 @@ with:
   # Just version to install
   just-version: "1.43.0"
 
-  # Python version to configure when installing uv
+  # Python version for uv to use
   python-version: "3.12"
 ```

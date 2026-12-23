@@ -17,7 +17,9 @@ permissions: {}
 
 jobs:
   prek:
+    name: prek
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -34,6 +36,7 @@ jobs:
       - name: Run prek
         uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # v3.1.3
         with:
+          prek-version: latest-known
           extra-args: "${{ inputs.extra-args }}"
         env:
           PREK_SKIP: ${{ inputs.skip }}

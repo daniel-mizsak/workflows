@@ -13,10 +13,12 @@ permissions: {}
 
 jobs:
   lint:
+    name: lint
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
-      pull-requests: write
+      pull-requests: write # Allow MegaLinter to post pull request comments.
     steps:
       - name: Check out the codebase
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,4 +31,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MEGALINTER_CONFIG: ${{ inputs.megalinter-config }}
 
+          # Allow zizmor to authenticate with the GitHub API for online audits.
+          # See https://megalinter.io/latest/descriptors/action_zizmor/
           ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES: GITHUB_TOKEN
