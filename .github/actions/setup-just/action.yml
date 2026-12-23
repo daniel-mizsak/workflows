@@ -9,7 +9,7 @@ inputs:
     default: ""
 
   python-version:
-    description: "Python version installed by uv"
+    description: "Python version to configure when installing uv"
     required: false
 
 runs:
@@ -25,9 +25,15 @@ runs:
           echo "uv_installed=false" >> "${GITHUB_OUTPUT}"
         fi
 
+    - name: Warn when python-version is ignored
+      if: ${{ steps.check_uv.outputs.uv_installed == 'true' && inputs.python-version != '' }}
+      shell: bash
+      run: >
+        echo "::warning::uv is already installed. Skipping setup-uv and ignoring the python-version input."
+
     - name: Install uv
-      if: steps.check_uv.outputs.uv_installed != 'true'
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      if: ${{ steps.check_uv.outputs.uv_installed != 'true' }}
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       with:
         python-version: ${{ inputs.python-version }}
 
@@ -43,4 +49,4 @@ runs:
       if: ${{ inputs.just-version == '' }}
       shell: bash
       run: >
-        uv tool install rust-just --with-requirements ${{ github.action_path }}/requirements.txt
+        uv tool install rust-just --with-requirements "${GITHUB_ACTION_PATH}/requirements.txt"
