@@ -17,6 +17,9 @@ jobs:
     name: update-main-version
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
     permissions:
       contents: write # Create or update the major version tag.
     steps:
@@ -31,12 +34,13 @@ jobs:
 
           RELEASE_TAG="${GITHUB_REF_NAME}"
 
-          if ! echo "${RELEASE_TAG}" | grep --extended-regexp --quiet "^v[0-9]+\.[0-9]+\.[0-9]+$"; then
+          if [[ "${RELEASE_TAG}" =~ ^(v[0-9]+)\.[0-9]+\.[0-9]+$ ]]; then
+            # The first capture group gives the major tag, e.g. v1 from v1.2.3.
+            MAJOR_VERSION="${BASH_REMATCH[1]}"
+          else
             echo "::error::Release tag '${RELEASE_TAG}' must match vMAJOR.MINOR.PATCH, for example v1.2.3"
             exit 1
           fi
-
-          MAJOR_VERSION="$(echo "${RELEASE_TAG}" | grep --extended-regexp --only-matching "^v[0-9]+")"
 
           {
             echo "MAJOR_VERSION=${MAJOR_VERSION}"

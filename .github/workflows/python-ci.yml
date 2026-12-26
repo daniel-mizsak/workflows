@@ -63,6 +63,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
+        shell: bash
         working-directory: ${{ inputs.working-directory }}
     permissions:
       contents: read

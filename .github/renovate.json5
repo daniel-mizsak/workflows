@@ -10,9 +10,15 @@
 
   enabledManagers: [
     "github-actions",
+    "pep621",
     "pip_requirements",
     "pre-commit",
   ],
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["* 0-5 1 * *"], // First day of the month before 6am.
+    minimumReleaseAge: null, // Handled by uv in pyproject.toml.
+  },
   "pre-commit": {
     enabled: true,
   },
@@ -49,6 +55,11 @@
       groupName: "Dependencies for github-actions",
       matchManagers: ["github-actions"],
       schedule: ["* 0-5 * * *"], // Daily before 6am.
+    },
+    // Group pep621 dependencies in a single PR.
+    {
+      groupName: "Dependencies for pep621",
+      matchManagers: ["pep621"],
     },
     // Group pip_requirements dependencies in a single PR.
     {

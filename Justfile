@@ -4,8 +4,22 @@
 [group("lifecycle")]
 clean:
     rm -rf \
-        megalinter-reports
+        .artifacts \
+        .cache \
+        megalinter-reports \
+        .venv
     find . -type f -name ".DS_Store" -delete
+
+[group("lifecycle")]
+install *args:
+    uv sync --all-groups {{ args }}
+
+[group("lifecycle")]
+upgrade:
+    just install --upgrade
+
+[group("lifecycle")]
+fresh: clean install
 
 [group("qa")]
 megalinter:

@@ -4,6 +4,8 @@
 .DS_Store
 
 # Development files
+.artifacts/
+.cache/
 megalinter-reports
 
 # Environments
