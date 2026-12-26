@@ -4,12 +4,12 @@ description: "Setup rust-just with uv"
 
 inputs:
   just-version:
-    description: "Just version to install"
+    description: "Just version to install."
     required: false
     default: ""
 
   python-version:
-    description: "Python version for uv to use"
+    description: "Python version for uv to use."
     required: false
 
 runs:

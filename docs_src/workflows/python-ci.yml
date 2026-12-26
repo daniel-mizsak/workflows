@@ -1,0 +1,44 @@
+---
+name: Python CI
+
+on: push
+
+# --8<-- [start:example]
+permissions: {}
+
+jobs:
+  python-ci:
+    permissions:
+      contents: read
+      id-token: write # Required for Codecov uploads.
+    uses: daniel-mizsak/workflows/.github/workflows/python-ci.yml@v4
+    with:
+      # Directory for running the workflow.
+      working-directory: "."
+
+      # Override version specified in pyproject.toml.
+      # Recommended to be used with GitHub releases.
+      package-version: ${{ github.event.release.tag_name }} # "release.tag_name" is only available for "release" events.
+
+      # Python version for uv to use.
+      python-version: "3.15"
+
+      # Whether to require an up-to-date uv.lock.
+      uv-locked: true
+
+      # Whether to upload .artifacts/htmlcov to GitHub.
+      # Path is relative to working-directory.
+      coverage: false
+
+      # Whether to upload .artifacts/coverage.xml to GitHub and Codecov.
+      # Path is relative to working-directory.
+      codecov: false
+
+      # Whether to upload .artifacts/site to GitHub.
+      # Path is relative to working-directory.
+      documentation: false
+
+      # Whether to upload .artifacts/dist to GitHub.
+      # Path is relative to working-directory.
+      package: false
+# --8<-- [end:example]

@@ -5,11 +5,11 @@ on:
   workflow_call:
     inputs:
       extra-args:
-        description: "Additional arguments for prek"
+        description: "Additional arguments for prek."
         default: "--all-files"
         type: string
       skip:
-        description: "Comma-separated list of hooks or projects to skip"
+        description: "Comma-separated list of hooks or projects to skip."
         required: false
         type: string
 

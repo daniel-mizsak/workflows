@@ -1,46 +1,35 @@
-# PYTHON-CI
+# Python CI
 
-Python CI using [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/)
+Run Python checks and builds with [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/).
+The workflow runs `just install` and `just check-all`.
+You can also build and upload documentation and package artifacts.
 
-```yaml
-permissions: {}
-
-jobs:
-  python-ci:
-    permissions:
-      contents: read
-      id-token: write
-    uses: daniel-mizsak/workflows/.github/workflows/python-ci.yml@v3
-    with:
-      # Directory for running the workflow
-      working-directory: "."
-
-      # Override version specified in pyproject.toml
-      # Recommended to be used with GitHub releases
-      package-version: ${{ github.event.release.tag_name }} # "release.tag_name" is only available for "release" events.
-
-      # Python version for uv to use
-      python-version: "3.12"
-
-      # Require an up-to-date uv.lock before running just install
-      # Set to false to skip the workflow's uv lock --check step
-      uv-locked: true
-
-      # Whether to upload .artifacts/htmlcov to github
-      # Paths are relative to working-directory
-      coverage: false
-
-      # Whether to upload .artifacts/coverage.xml to github and codecov
-      # Path is relative to working-directory
-      codecov: false
-
-      # Whether to upload .artifacts/site to github
-      # Path is relative to working-directory
-      documentation: false
-
-      # Whether to upload .artifacts/dist to github
-      # Path is relative to working-directory
-      package: false
+```yaml title="Workflow configuration" linenums="1"
+--8<-- "docs_src/workflows/python-ci.yml:example"
 ```
 
-If the python project should be tested against multiple python versions, use `nox` with `uv`. See [noxfile.py](https://github.com/daniel-mizsak/pyholdsport/blob/bdf2d41b67da37da21c989879a416fb6af94b88b/noxfile.py).
+[:lucide-file-code: Complete example][example]{ .md-button .md-button--primary }
+[:fontawesome-brands-github: Workflow source][source]{ .md-button }
+
+[example]: https://github.com/daniel-mizsak/workflows/blob/main/docs_src/workflows/python-ci.yml
+[source]: https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/python-ci.yml
+
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable MD046 -->
+
+??? example "Run `pytest` on multiple Python versions using `nox`"
+    ```python title="noxfile.py"
+    import nox
+
+    @nox.session(python=["3.14", "3.15"], venv_backend="uv")
+    def tests(session: nox.Session) -> None:
+        session.run_install(
+            "uv", "sync", "--locked",
+            f"--python={session.virtualenv.location}",
+            env={"UV_PROJECT_ENVIRONMENT": session.virtualenv.location},
+        )
+        session.run("pytest")
+    ```
+
+<!-- markdownlint-enable MD046 -->
+<!-- prettier-ignore-end -->

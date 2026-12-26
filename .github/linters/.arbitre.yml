@@ -1,0 +1,10 @@
+---
+# Follow GitHub's stable runner images as they change.
+rules:
+  mutable-runner-label: "off"
+
+ignores:
+  - file: .github/actions/setup-just/action.yml
+    step: Install just from requirements
+    rule: unpinned-tools
+    reason: The requirements.txt file pins rust-just and Renovate applies a seven-day cooldown to automated updates.

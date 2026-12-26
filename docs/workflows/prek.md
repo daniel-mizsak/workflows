@@ -1,19 +1,14 @@
-# PREK
+# Prek
 
-Run pre-commit using [prek](https://prek.j178.dev/)
+Run your repository's pre-commit hooks with [prek](https://prek.j178.dev/).
+By default, `prek` checks all tracked files.
 
-```yaml
-permissions: {}
-
-jobs:
-  prek:
-    permissions:
-      contents: read
-    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@v3
-    with:
-      # Additional arguments passed to prek
-      extra-args: "--all-files"
-
-      # Comma-separated list of hooks or projects to skip
-      skip: "yamllint, codespell"
+```yaml title="Workflow configuration" linenums="1"
+--8<-- "docs_src/workflows/prek.yml:example"
 ```
+
+[:lucide-file-code: Complete example][example]{ .md-button .md-button--primary }
+[:fontawesome-brands-github: Workflow source][source]{ .md-button }
+
+[example]: https://github.com/daniel-mizsak/workflows/blob/main/docs_src/workflows/prek.yml
+[source]: https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/prek.yml

@@ -22,21 +22,6 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
 
-  # actionlint
-  - repo: https://github.com/rhysd/actionlint
-    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
-    hooks:
-      - id: actionlint
-        args:
-          # TODO: Remove once actionlint supports $/ references (https://github.com/rhysd/actionlint/issues/711).
-          - -ignore
-          - '^reusable workflow call "\$/\.github/workflows/(prek|lint-ci-light)\.yml" at "uses" is not following the format'
-          - -ignore
-          - '^specifying action "\$/\.github/actions/setup-just" in invalid format because ref is missing'
-          # TODO: Remove once actionlint supports concurrency.queue (https://github.com/rhysd/actionlint/issues/657).
-          - -ignore
-          - '^unexpected key "queue" for "concurrency" section\.'
-
   # zizmor
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
@@ -62,3 +47,23 @@ repos:
     rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
     hooks:
       - id: codespell
+        args: [--ignore-words-list=arbitre]
+
+  # arbitre
+  - repo: local
+    hooks:
+      - id: arbitre
+        name: arbitre
+        language: system
+        entry: uv run --locked arbitre
+        args: [--profile=pedantic, --config-file=.github/linters/.arbitre.yml]
+        pass_filenames: false
+        always_run: true
+
+      - id: arbitre-docs
+        name: arbitre-docs
+        language: system
+        entry: uv run --locked arbitre
+        args:
+          [--profile=correctness, --config-file=.github/linters/.arbitre.yml]
+        files: ^docs_src/
