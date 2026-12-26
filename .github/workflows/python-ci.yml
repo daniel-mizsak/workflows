@@ -5,52 +5,52 @@ on:
   workflow_call:
     inputs:
       working-directory:
-        description: "Directory for running the workflow"
+        description: "Directory for running the workflow."
         default: "."
         type: string
 
       package-version:
         description: |
-          Override version specified in pyproject.toml
-          Recommended to be used with GitHub releases
+          Override version specified in pyproject.toml.
+          Recommended to be used with GitHub releases.
         required: false
         type: string
 
       python-version:
-        description: "Python version for uv to use"
+        description: "Python version for uv to use."
         required: false
         type: string
 
       uv-locked:
-        description: "Whether to require an up-to-date uv.lock"
+        description: "Whether to require an up-to-date uv.lock."
         default: true
         type: boolean
 
       coverage:
         description: |
-          Whether to upload .artifacts/htmlcov to github
-          Path is relative to working-directory
+          Whether to upload .artifacts/htmlcov to GitHub.
+          Path is relative to working-directory.
         default: false
         type: boolean
 
       codecov:
         description: |
-          Whether to upload .artifacts/coverage.xml to github and codecov
-          Path is relative to working-directory
+          Whether to upload .artifacts/coverage.xml to GitHub and Codecov.
+          Path is relative to working-directory.
         default: false
         type: boolean
 
       documentation:
         description: |
-          Whether to upload .artifacts/site to github
-          Path is relative to working-directory
+          Whether to upload .artifacts/site to GitHub.
+          Path is relative to working-directory.
         default: false
         type: boolean
 
       package:
         description: |
-          Whether to upload .artifacts/dist to github
-          Path is relative to working-directory
+          Whether to upload .artifacts/dist to GitHub.
+          Path is relative to working-directory.
         default: false
         type: boolean
 

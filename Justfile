@@ -28,3 +28,11 @@ megalinter:
 [group("qa")]
 prek:
     prek run --all-files
+
+[group("documentation")]
+build-documentation:
+    uv run --locked --group docs zensical build --clean
+
+[group("documentation")]
+serve-documentation:
+    uv run --locked --group docs zensical serve --open

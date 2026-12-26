@@ -5,7 +5,7 @@ on:
   workflow_call:
     inputs:
       megalinter-config:
-        description: "Path to MegaLinter config file"
+        description: "Path to MegaLinter config file."
         default: "./.github/linters/.megalinter.yml"
         type: string
 

@@ -1,0 +1,20 @@
+---
+name: Prek
+
+on: push
+
+# --8<-- [start:example]
+permissions: {}
+
+jobs:
+  prek:
+    permissions:
+      contents: read
+    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@v4
+    with:
+      # Additional arguments for prek.
+      extra-args: "--all-files"
+
+      # Comma-separated list of hooks or projects to skip.
+      skip: "yamllint, codespell"
+# --8<-- [end:example]

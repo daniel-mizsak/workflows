@@ -1,17 +1,13 @@
-# LINT CUPCAKE
+# Lint Cupcake
 
-Lint using the [MegaLinter cupcake flavor](https://megalinter.io/latest/flavors/cupcake/).
+Run [MegaLinter](https://megalinter.io/) with the [cupcake](https://megalinter.io/latest/flavors/cupcake/) flavor.
 
-```yaml
-permissions: {}
-
-jobs:
-  lint:
-    permissions:
-      contents: read
-      pull-requests: write
-    uses: daniel-mizsak/workflows/.github/workflows/lint-cupcake.yml@v3
-    with:
-      # Path to MegaLinter config file
-      megalinter-config: "./.github/linters/.megalinter.yml"
+```yaml title="Workflow configuration" linenums="1"
+--8<-- "docs_src/workflows/lint-cupcake.yml:example"
 ```
+
+[:lucide-file-code: Complete example][example]{ .md-button .md-button--primary }
+[:fontawesome-brands-github: Workflow source][source]{ .md-button }
+
+[example]: https://github.com/daniel-mizsak/workflows/blob/main/docs_src/workflows/lint-cupcake.yml
+[source]: https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/lint-cupcake.yml

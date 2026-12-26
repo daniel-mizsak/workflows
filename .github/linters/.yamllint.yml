@@ -12,3 +12,4 @@ rules:
   truthy:
     ignore: |
       .github
+      docs_src
