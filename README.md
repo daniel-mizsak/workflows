@@ -9,25 +9,15 @@
 
 ## Overview
 
-Reusable GitHub actions and workflows.
+Reusable GitHub Actions and Workflows for CI/CD.
 
 ## Getting started
 
-Actions
+> [!CAUTION]
+> I use these actions and workflows in my personal projects.\
+> Expect major revisions and breaking changes as those projects evolve.
 
-| Documentation                                                                                                                          | Content                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| <a href="https://github.com/daniel-mizsak/workflows/blob/main/docs/actions/setup-just.md" target="_blank">setup-just documentation</a> | <a href="https://github.com/daniel-mizsak/workflows/blob/main/.github/actions/setup-just/action.yml" target="_blank">setup-just content</a> |
-
-<br><br>
-Workflows
-
-| Documentation                                                                                                                          | Content                                                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| <a href="https://github.com/daniel-mizsak/workflows/blob/main/docs/workflows/python-ci.md" target="_blank">python-ci documentation</a> | <a href="https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/python-ci.yml" target="_blank">python-ci content</a> |
-| <a href="https://github.com/daniel-mizsak/workflows/blob/main/docs/workflows/lint-ci-light.md" target="_blank">lint-ci-light documentation</a> | <a href="https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/lint-ci-light.yml" target="_blank">lint-ci-light content</a> |
-| <a href="https://github.com/daniel-mizsak/workflows/blob/main/docs/workflows/lint-cupcake.md" target="_blank">lint-cupcake documentation</a> | <a href="https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/lint-cupcake.yml" target="_blank">lint-cupcake content</a> |
-| <a href="https://github.com/daniel-mizsak/workflows/blob/main/docs/workflows/prek.md" target="_blank">prek documentation</a>           | <a href="https://github.com/daniel-mizsak/workflows/blob/main/.github/workflows/prek.yml" target="_blank">prek content</a>           |
+Documentation is available at the [GitHub Pages of this repository](https://daniel-mizsak.github.io/workflows/).
 
 <hr>
 
