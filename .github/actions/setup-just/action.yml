@@ -35,7 +35,6 @@ runs:
           exit 1
         fi
         echo "UV_PYTHON=${INPUTS_PYTHON_VERSION}" >> "${GITHUB_ENV}"
-
       env:
         INPUTS_PYTHON_VERSION: ${{ inputs.python-version }}
 
@@ -48,13 +47,11 @@ runs:
     - name: Install just with specified version
       if: ${{ inputs.just-version != '' }}
       shell: bash
-      run: >
-        uv tool install rust-just=="${INPUTS_JUST_VERSION}"
+      run: uv tool install rust-just=="${INPUTS_JUST_VERSION}"
       env:
         INPUTS_JUST_VERSION: ${{ inputs.just-version }}
 
     - name: Install just from requirements
       if: ${{ inputs.just-version == '' }}
       shell: bash
-      run: >
-        uv tool install rust-just --constraints "${GITHUB_ACTION_PATH}/requirements.txt"
+      run: uv tool install rust-just --constraints "${GITHUB_ACTION_PATH}/requirements.txt"
