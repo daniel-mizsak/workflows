@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: build
+    name: build-documentation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -42,7 +42,7 @@ jobs:
           path: .artifacts/site
 
   deploy:
-    name: deploy
+    name: deploy-documentation
     if: ${{ github.event_name == 'push' }}
     needs: build
     environment:
