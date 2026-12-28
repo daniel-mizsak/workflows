@@ -7,12 +7,14 @@ on:
       - main
   pull_request:
   schedule:
-    - cron: "0 12 * * 6" # Every Saturday at 12:00
+    # Avoid the start of the hour, when scheduled runs are more likely to be delayed or dropped.
+    # https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+    - cron: "17 12 * * 6" # Every Saturday at 12:17 UTC
 
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -26,3 +28,9 @@ jobs:
       contents: read
       pull-requests: write # Allow MegaLinter to post pull request comments.
     uses: $/.github/workflows/lint-ci-light.yml
+
+  python:
+    permissions:
+      contents: read
+      id-token: write # Allow the reusable workflow's optional Codecov job to request OIDC tokens.
+    uses: $/.github/workflows/python-ci.yml

@@ -22,6 +22,9 @@ repos:
       - id: end-of-file-fixer
       - id: trailing-whitespace
 
+      - id: check-docstring-first
+      - id: name-tests-test
+
   # zizmor
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
@@ -41,6 +44,9 @@ repos:
     rev: bc75d2b1c15aa90276023ec7fd4c61ef5853af76 # frozen: v2.0.3
     hooks:
       - id: betterleaks
+        # The default entry only scans staged changes, so it checks nothing in CI.
+        entry: betterleaks fs --redact --no-banner
+        pass_filenames: true
 
   # codespell
   - repo: https://github.com/codespell-project/codespell
@@ -49,9 +55,9 @@ repos:
       - id: codespell
         args: [--ignore-words-list=arbitre]
 
-  # arbitre
   - repo: local
     hooks:
+      # arbitre
       - id: arbitre
         name: arbitre
         language: system
@@ -67,3 +73,27 @@ repos:
         args:
           [--profile=correctness, --config-file=.github/linters/.arbitre.yml]
         files: ^docs_src/
+
+      # ruff
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --locked ruff check --fix
+        language: system
+        types: [python]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types: [python]
+        require_serial: true
+
+      # ty
+      - id: ty
+        name: ty check
+        entry: uv run --locked ty check
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true

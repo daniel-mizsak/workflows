@@ -6,7 +6,13 @@
 # Development files
 .artifacts/
 .cache/
+.pytest_cache/
+.ruff_cache/
 megalinter-reports
+
+# Generated files
+__pycache__/
+*.py[oc]
 
 # Environments
 .env

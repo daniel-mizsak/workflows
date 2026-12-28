@@ -13,8 +13,43 @@ concurrency:
   queue: max
 
 jobs:
+  check-release:
+    name: check-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: read
+    outputs:
+      major: ${{ steps.release.outputs.major }}
+    steps:
+      - name: Check out the codebase
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Check for a newer release in the same major version
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate 'repos/{owner}/{repo}/releases?per_page=100' \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' \
+            > "${RUNNER_TEMP}/releases.txt"
+
+          MAJOR_VERSION=$(uv run --locked --no-dev check-release \
+            "${GITHUB_REF_NAME}" --tags-file "${RUNNER_TEMP}/releases.txt")
+          echo "major=${MAJOR_VERSION}" >> "${GITHUB_OUTPUT}"
+
   update-main-version:
     name: update-main-version
+    if: ${{ needs.check-release.outputs.major != '' }}
+    needs: check-release
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -22,37 +57,18 @@ jobs:
         shell: bash
     permissions:
       contents: write # Create or update the major version tag.
+    env:
+      MAJOR_VERSION: ${{ needs.check-release.outputs.major }}
     steps:
       - name: Check out the codebase
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Extract release info
-        run: |
-          set -euo pipefail
-
-          RELEASE_TAG="${GITHUB_REF_NAME}"
-
-          if [[ "${RELEASE_TAG}" =~ ^(v[0-9]+)\.[0-9]+\.[0-9]+$ ]]; then
-            # The first capture group gives the major tag, e.g. v1 from v1.2.3.
-            MAJOR_VERSION="${BASH_REMATCH[1]}"
-          else
-            echo "::error::Release tag '${RELEASE_TAG}' must match vMAJOR.MINOR.PATCH, for example v1.2.3"
-            exit 1
-          fi
-
-          {
-            echo "MAJOR_VERSION=${MAJOR_VERSION}"
-            echo "RELEASE_TAG=${RELEASE_TAG}"
-          } >> "${GITHUB_ENV}"
-
-      - name: Tag new target
-        run: >
-          git tag --force "${MAJOR_VERSION}" "${RELEASE_TAG}"
-
-      - name: Push tag
-        run: >
-          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" "${MAJOR_VERSION}"
+      - name: Push major version tag
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        # Checkout does not persist credentials, so use gh as Git's credential helper for this push only.
+        run: >
+          git -c credential.helper='!gh auth git-credential'
+          push --force origin "HEAD:refs/tags/${MAJOR_VERSION}"
