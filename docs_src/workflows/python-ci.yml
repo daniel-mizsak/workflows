@@ -41,4 +41,8 @@ jobs:
       # Whether to upload .artifacts/dist to GitHub.
       # Path is relative to working-directory.
       package: false
+
+      # Suffix appended to artifact names.
+      # Useful when calling the workflow in multiple jobs to avoid artifact name conflicts.
+      artifact-suffix: ""
 # --8<-- [end:example]

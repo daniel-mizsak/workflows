@@ -54,6 +54,13 @@ on:
         default: false
         type: boolean
 
+      artifact-suffix:
+        description: |
+          Suffix appended to artifact names.
+          Use a unique suffix for each workflow call to avoid artifact name conflicts.
+        default: ""
+        type: string
+
 permissions: {}
 
 jobs:
@@ -80,8 +87,7 @@ jobs:
 
       - name: Validate lockfile
         if: ${{ inputs.uv-locked }}
-        run: >
-          uv lock --check
+        run: uv lock --check
 
       - name: Run quality checks with just
         run: |
@@ -92,7 +98,7 @@ jobs:
         if: ${{ inputs.coverage }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: htmlcov
+          name: htmlcov${{ inputs.artifact-suffix }}
           path: ${{ inputs.working-directory }}/.artifacts/htmlcov
           if-no-files-found: error
 
@@ -100,46 +106,38 @@ jobs:
         if: ${{ inputs.codecov }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: coverage-xml
+          name: coverage-xml${{ inputs.artifact-suffix }}
           path: ${{ inputs.working-directory }}/.artifacts/coverage.xml
           if-no-files-found: error
 
       - name: Build documentation
         if: ${{ inputs.documentation }}
-        run: >
-          just build-documentation
-
-      - name: Archive documentation artifacts
-        # Inspired by: https://github.com/actions/upload-pages-artifact/blob/main/action.yml
-        if: ${{ inputs.documentation }}
-        run: >
-          tar --directory=".artifacts/site" --create --file .artifacts/site.tar .
+        run: just build-documentation
 
       - name: Upload documentation artifacts
         if: ${{ inputs.documentation }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          name: site
-          path: ${{ inputs.working-directory }}/.artifacts/site.tar
-          if-no-files-found: error
+          name: site${{ inputs.artifact-suffix }}
+          path: ${{ inputs.working-directory }}/.artifacts/site
+          retention-days: 0
+          include-hidden-files: true
 
       - name: Set package version
         if: ${{ inputs.package && inputs.package-version }}
         env:
           UV_PACKAGE_VERSION: ${{ inputs.package-version }}
-        run: >
-          uv version "${UV_PACKAGE_VERSION}"
+        run: uv version "${UV_PACKAGE_VERSION}"
 
       - name: Build package
         if: ${{ inputs.package }}
-        run: >
-          just build-package
+        run: just build-package
 
       - name: Upload package artifacts
         if: ${{ inputs.package }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dist
+          name: dist${{ inputs.artifact-suffix }}
           path: ${{ inputs.working-directory }}/.artifacts/dist
           if-no-files-found: error
 
@@ -163,13 +161,13 @@ jobs:
       - name: Download codecov input artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: coverage-xml
+          name: coverage-xml${{ inputs.artifact-suffix }}
           path: ${{ inputs.working-directory }}/.artifacts
 
       - name: Upload coverage to codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
+          disable_search: true
           fail_ci_if_error: true
           files: ${{ inputs.working-directory }}/.artifacts/coverage.xml
           use_oidc: true
-          verbose: true
