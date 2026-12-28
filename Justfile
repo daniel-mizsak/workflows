@@ -6,9 +6,12 @@ clean:
     rm -rf \
         .artifacts \
         .cache \
+        .pytest_cache \
+        .ruff_cache \
         megalinter-reports \
         .venv
     find . -type f -name ".DS_Store" -delete
+    find . -type d -name "__pycache__" -exec rm -r {} +
 
 [group("lifecycle")]
 install *args:
@@ -20,6 +23,22 @@ upgrade:
 
 [group("lifecycle")]
 fresh: clean install
+
+[group("qa")]
+lint:
+    uv run --locked ruff check
+    uv run --locked ruff format --diff
+
+[group("qa")]
+type:
+    uv run --locked ty check
+
+[group("qa")]
+test *args:
+    uv run --locked pytest {{ args }}
+
+[group("qa")]
+check-all: lint type test
 
 [group("qa")]
 megalinter:
