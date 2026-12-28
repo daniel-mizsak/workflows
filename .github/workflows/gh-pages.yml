@@ -5,12 +5,13 @@ on:
   push:
     branches:
       - main
+  pull_request:
 
 permissions: {}
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -32,8 +33,7 @@ jobs:
         uses: $/.github/actions/setup-just
 
       - name: Build documentation
-        run: >
-          just build-documentation
+        run: just build-documentation
 
       - name: Upload documentation artifacts
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -43,6 +43,7 @@ jobs:
 
   deploy:
     name: deploy
+    if: ${{ github.event_name == 'push' }}
     needs: build
     environment:
       name: github-pages
