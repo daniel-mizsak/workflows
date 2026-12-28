@@ -1,5 +1,5 @@
 ---
-name: Update Main Version
+name: Update Major Version
 
 on:
   release:
@@ -46,8 +46,8 @@ jobs:
             "${GITHUB_REF_NAME}" --tags-file "${RUNNER_TEMP}/releases.txt")
           echo "major=${MAJOR_VERSION}" >> "${GITHUB_OUTPUT}"
 
-  update-main-version:
-    name: update-main-version
+  update-major-version:
+    name: update-major-version
     if: ${{ needs.check-release.outputs.major != '' }}
     needs: check-release
     runs-on: ubuntu-latest
